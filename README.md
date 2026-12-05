@@ -1,120 +1,108 @@
-# 💻 Fika Frontend
+<div align="center">
 
-Este proyecto es una aplicación frontend desarrollada con **React**, **Vite** y **Tailwind CSS**. A continuación, encontrarás los pasos necesarios para instalar, ejecutar y contribuir al proyecto.
+# Fika
+
+**Frontend para la gestión de pedidos y reportes de repostería.**
+
+<img src="https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white" alt="React">
+<img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite">
+<img src="https://img.shields.io/badge/Tailwind%20CSS-0891B2?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/Material%20UI-007FFF?style=flat-square&logo=mui&logoColor=white" alt="Material UI">
+<img src="https://img.shields.io/badge/JavaScript-A16207?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
+
+[Funcionalidades](#funcionalidades) · [Arquitectura](#arquitectura) · [Instalación](#instalación) · [Configuración](#configuración)
+
+</div>
 
 ---
 
-## 🚀 Tecnologías utilizadas
+## Acerca del proyecto
 
-- **React** – Biblioteca para construir interfaces de usuario.
-- **Vite** – Herramienta de desarrollo rápida para aplicaciones frontend.
-- **Tailwind CSS** – Framework de utilidades para estilos rápidos y personalizables.
+Aplicación web para organizar pedidos de repostería, consultar fechas de recolección y facilitar las tareas operativas del personal. Este repositorio contiene el frontend, que consume una API externa para acceder a los datos del sistema.
 
----
+## Funcionalidades
 
-## ✅ Requisitos previos
+| Módulo | Funcionalidad |
+| --- | --- |
+| Acceso | Inicio de sesión y navegación según el rol |
+| Inicio | Calendario y consulta de pedidos por fecha de recolección |
+| Producción | Cantidades diarias y detalle de pedidos |
+| Administración | Panel de gestión |
+| Reportes | Selección de pedidos, hoja de trabajo y etiquetas |
 
-Antes de comenzar, asegúrate de tener lo siguiente instalado en tu equipo:
+## Arquitectura
 
-### 🟢 Node.js
-
-1. Descarga la última versión **LTS** desde [nodejs.org](https://nodejs.org/).
-2. Durante la instalación, activa la opción **"Add to PATH"**.
-3. Verifica la instalación con los siguientes comandos:
-
-```bash
-node -v
-npm -v
+```mermaid
+flowchart LR
+  A[Personal] --> B[React / Vite]
+  B -->|HTTP| C[API externa]
+  C --> B
 ```
 
----
+El código utiliza React Router, Tailwind CSS, Material UI y librerías de fechas y PDF. La autorización de las operaciones debe validarse también en el backend; las rutas protegidas del frontend por sí solas no garantizan la seguridad.
 
-## ⚙️ Instalación del proyecto
+## Rutas
 
-### 1. Clonar el repositorio
+| Ruta | Vista | Roles |
+| --- | --- | --- |
+| `/` | Inicio de sesión | Pública |
+| `/home` | Calendario y pedidos | ADMIN, CAJA |
+| `/admin` | Administración | ADMIN |
+| `/report` | Reportes y etiquetas | ADMIN, CAJA |
+
+## Instalación
+
+Requisitos: Node.js, npm y Git.
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-```
-
-### 2. Navegar al directorio del proyecto
-
-```bash
+git clone https://github.com/AILC03/Fika.git
 cd Fika
-```
-
-### 3. Instalar dependencias
-
-```bash
 npm install
 ```
 
----
+## Configuración
 
-## 🧪 Ejecutar el proyecto
+El frontend lee la URL de la API mediante `VITE_URI`. Crea un archivo `.env.local` con la dirección correspondiente a tu entorno:
 
-### 🔄 Modo de desarrollo
+```dotenv
+VITE_URI=http://localhost:3000
+```
 
-Inicia el servidor de desarrollo con recarga en tiempo real:
+La URL anterior es un ejemplo, no una API incluida en este repositorio. Para utilizar login, pedidos y reportes se necesita el servicio backend correspondiente. No incluyas secretos en variables `VITE_*`, porque se incorporan al cliente.
+
+## Ejecutar el proyecto
 
 ```bash
 npm run dev
 ```
 
-Esto abrirá la aplicación en tu navegador en:  
-[http://localhost:5173](http://localhost:5173)
+Abre la dirección que indica Vite, normalmente `http://localhost:5173`.
 
-### 📦 Compilar para producción
+| Comando | Acción |
+| --- | --- |
+| `npm run dev` | Desarrollo |
+| `npm run build` | Compilar a `dist/` |
+| `npm run preview` | Previsualizar compilación |
+| `npm start` | Servir la compilación existente |
 
-```bash
-npm run build
+## Estructura
+
+```text
+src/
+├── App.jsx                 # Composición de la aplicación
+├── router/mainRouter.jsx   # Navegación y rutas por rol
+├── views/                  # Acceso, inicio, administración y reportes
+├── components/             # Componentes reutilizables
+└── context/                # Estado y validación de usuario
 ```
 
-Los archivos optimizados se generarán en la carpeta `dist/`.
+## Recursos
 
-### 👀 Previsualizar la compilación
+- [React](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Material UI](https://mui.com/)
 
-```bash
-npm run preview
-```
+## Contribuciones
 
-Esto levantará un servidor local para ver la versión compilada del proyecto.
-
----
-
-## 📚 Recursos útiles
-
-- [Documentación de React](https://react.dev/)
-- [Documentación de Vite](https://vitejs.dev/)
-- [Documentación de Tailwind CSS](https://tailwindcss.com/)
-
----
-
-## 🤝 Contribuciones
-
-¡Las contribuciones son bienvenidas! Sigue estos pasos para colaborar:
-
-1. Haz un **fork** del repositorio.
-2. Crea una nueva rama:
-
-```bash
-git checkout -b feature/mi-nueva-funcionalidad
-```
-
-3. Realiza tus cambios y haz un commit:
-
-```bash
-git commit -m "Agrega nueva funcionalidad"
-```
-
-4. Sube tus cambios al repositorio remoto:
-
-```bash
-git push origin feature/mi-nueva-funcionalidad
-```
-
-5. Abre un **Pull Request** en este repositorio.
-
----
-
-¿Quieres que lo deje listo en formato `README.md` para copiar y pegar directo?
+Para colaborar, crea una rama, realiza los cambios y abre un pull request para revisión.
